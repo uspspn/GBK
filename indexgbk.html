@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stadion Utama Gelora Bung Karno (SUGBK) is Indonesia's national stadium in Senayan, Jakarta, built from 1960 to 1962 with Soviet support for the IV Asian Games. Its signature temu gelang roof, a continuous steel space-frame ring carried on V-shaped strut pairs above a reinforced-concrete bowl, shades all 77,193 seats. This interactive study explores the stadium's structure through a 3D model, an animated load-path cross-section, annotated site photos and the story of its 2016-2018 renovation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GBK Stadium Structure: Stadion Utama Gelora Bung Karno">
+<meta property="og:description" content="Stadion Utama Gelora Bung Karno (SUGBK) is Indonesia's national stadium in Senayan, Jakarta, built from 1960 to 1962 with Soviet support for the IV Asian Games. Its signature temu gelang roof, a continuous steel space-frame ring carried on V-shaped strut pairs above a reinforced-concrete bowl, shades all 77,193 seats. This interactive study explores the stadium's structure through a 3D model, an animated load-path cross-section, annotated site photos and the story of its 2016-2018 renovation.">
+<meta name="twitter:card" content="summary">
+<title>GBK Stadium Structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical study sheet for architecture / civil students
+   IDEA a structural drawing set (gambar kerja) for SUGBK, title block and all
+   PICTURE a live 3D model of the bowl, temu gelang roof and column pairs you can cut, explode and click
+   COLOUR white sheet, ink #12161c, flag red #c8102e for structure, steel grey support, pitch green only for grass
+   TYPE Archivo (display) + IBM Plex Sans (text)
+   LAYOUT title strip across top, model full width with control rail at right; phone: title, model, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1217);--ink:light-dark(#12161c,#e8ecf1);--mute:light-dark(#5a6470,#9aa6b2);--line:light-dark(#d9dee4,#27303a);--panel:light-dark(#f4f6f8,#151b22);--red:light-dark(#c8102e,#ff4d5e);--steel:light-dark(#7d8894,#8f9aa6);--green:#2f7d3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+a{color:var(--red)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 20px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:2px solid var(--ink);padding-top:22px;padding-bottom:16px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.tb h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+.tb p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.blk{display:grid;grid-template-columns:repeat(2,max-content);border:1.5px solid var(--ink);font-size:13px}
+.blk div{padding:5px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blk b{display:block;font-size:15px;font-family:Archivo,system-ui,sans-serif}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+@media(max-width:700px){.tb{grid-template-columns:1fr}}
+</style>
+<header class="band top"><div class="wrap">
+ <div class="tb">
+  <div>
+   <h1>Stadion Utama Gelora Bung Karno: structure and construction</h1>
+   <p>How Jakarta's 1962 national stadium is built, from the piles under the stands to the steel <i>temu gelang</i> roof ring, checked against site photos, and what the 2016–2018 renovation changed.</p>
+  </div>
+  <div class="blk" aria-label="Drawing title block">
+   <div>Location<b>Senayan, Jakarta</b></div><div>Architect<b>F. Silaban</b></div>
+   <div>Built<b>1960–1962</b></div><div>Renovated<b>2016–2018</b></div>
+   <div>Roof<b>Steel ring</b></div><div>Seats<b>77,193</b></div>
+  </div>
+ </div>
+ <nav class="nav"><a href="#model">3D model</a><a href="#section">Cross-section</a><a href="#roof">Temu gelang roof</a><a href="#photos">Site photos</a><a href="#numbers">Numbers</a><a href="#history">History</a><a href="#renovation">Renovation</a><a href="#site">Site plan</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<style>
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border:1.5px solid var(--ink);background:var(--panel)}
+.stage{position:relative;overflow:hidden;min-height:clamp(360px,58vh,640px);background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#1b232c),light-dark(#e6eaee,#0b0f13))}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.lbl{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--ink);padding:2px 7px;white-space:nowrap;pointer-events:none}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:var(--ink)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.note{position:absolute;left:10px;bottom:10px;font-size:13px;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;max-width:calc(100% - 20px)}
+.rail{border-left:1.5px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:16px;background:var(--bg)}
+.rail h3{font-size:15px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 10px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.views button{min-height:40px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px}
+.views button:hover{border-color:var(--ink)}
+.rng label{display:flex;justify-content:space-between;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.info{border-top:1.5px solid var(--ink);padding-top:12px;font-size:15px}
+.info h3{color:var(--red);font-size:17px}
+.info p{margin:0}
+@media(max-width:860px){.viewer{grid-template-columns:1fr}.rail{border-left:0;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}.info{grid-column:1/-1}}
+@media(max-width:520px){.rail{grid-template-columns:1fr}}
+</style>
+<section class="band" id="model"><div class="wrap">
+ <div class="viewer">
+  <div class="stage" id="stage">
+   <div class="load" id="load">Loading 3D model…</div>
+   <div class="note">Model rebuilt from published dimensions and site photos. Proportions are approximate. Drag to orbit, scroll to zoom, click a part.</div>
+  </div>
+  <div class="rail">
+   <div><h3>Layers</h3><div class="chips" id="layers"></div></div>
+   <div><h3>Camera</h3><div class="views">
+    <button data-v="aerial">Aerial</button><button data-v="top">Plan</button>
+    <button data-v="pitch">Pitch level</button><button data-v="side">Elevation</button>
+   </div></div>
+   <div class="rng">
+    <label for="explode">Exploded view <span id="exv">0%</span></label>
+    <input id="explode" type="range" min="0" max="100" value="0">
+    <label for="cut">Section cut <span id="cutv">off</span></label>
+    <input id="cut" type="range" min="-170" max="170" value="170">
+    <label style="justify-content:flex-start;gap:8px;align-items:center"><input type="checkbox" id="spin"> Slow rotate</label>
+   </div>
+   <div class="info" id="info" aria-live="polite"><h3>Click any part</h3><p>Select the roof, a column pair, a tier or the pitch to read how it works and what it is made of.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.fig{position:relative;min-height:360px;border:1.5px solid var(--ink);background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:"IBM Plex Sans",sans-serif}
+.parts{list-style:none;margin:0;padding:0;counter-reset:p}
+.parts li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 6px;border-bottom:1px solid var(--line);cursor:default}
+.parts li:hover,.parts li.on{background:var(--panel)}
+.parts .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.parts b{display:block}
+.parts span{font-size:15px;color:var(--mute)}
+.btn{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin-bottom:12px}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.lp{animation:flow 1s linear infinite}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="section" style="background:var(--panel)"><div class="wrap">
+ <h2>Every load ends in the piles under the stands</h2>
+ <p class="lead">A radial cut through the bowl. Roof weight, wind and the solar array travel from the space frame into the steel V-struts, onto the concrete ring beam, down the facade columns and stand frames, and finally into pile caps and driven piles. Press the button to trace that path.</p>
+ <div class="two">
+  <div>
+   <button class="btn" id="lpBtn" aria-pressed="false">Show load path</button>
+   <div class="fig" id="secFig"><svg id="sec" role="img" aria-label="Radial cross-section of the stadium"></svg></div>
+  </div>
+  <ol class="parts" id="parts"></ol>
+ </div>
+</div></section>
+
+<style>
+.roofgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:8px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card p{margin:0;font-size:16px}
+.flag{display:inline-block;font-size:13px;padding:1px 7px;border:1px solid var(--steel);color:var(--mute);margin-top:8px}
+.ringfig{min-height:300px;margin-top:24px}
+</style>
+<section class="band" id="roof"><div class="wrap">
+ <h2>The temu gelang roof: a ring the Soviet engineers called impossible</h2>
+ <p class="lead">Sukarno asked for an oval roof that would shade every seat from sun and rain. Instead of the concrete compression or tension rings common at the time, the roof planes twist until they meet, closing into one continuous steel "bracelet" around the bowl.</p>
+ <div class="fig ringfig" id="ringFig"><svg id="ring" role="img" aria-label="Plan of the roof ring with radial sections"></svg></div>
+ <div class="roofgrid">
+  <div class="card"><h3>How it closes</h3><p>Each roof plane rotates slightly as it travels around the oval, so neighbouring planes meet edge to edge. Closed on itself, the ring stiffens the cantilevers: hoop forces in the ring help resist the tendency of each arm to drop inward.</p></div>
+  <div class="card"><h3>Size</h3><p>The roof panel runs about 65 m from its inner lip to its outer edge, wide enough to cover every spectator. Because it oversails the facade, the whole building reads at roughly 320 × 270 m in plan.</p></div>
+  <div class="card"><h3>Members</h3><p>Site photos show a double-layer steel space frame of pyramid modules on pairs of inclined steel struts. A study paper counts 480 roof sections and 96 strut pairs, cantilevering about 48 m with no interior supports.</p><span class="flag">Counts from a student paper; not confirmed by original drawings</span></div>
+  <div class="card"><h3>Protected, then strengthened</h3><p>The roof form is heritage and could not be changed in 2016–18, so the steel supports were renewed and strengthened instead. The original Soviet Mosproject drawings were redrawn by PT Unitri Cipta Consultant for the work.</p></div>
+  <div class="card"><h3>What sits on it today</h3><p>LED floodlights are built into the inner edge of the roof, and since 2018 a ring of photovoltaic panels rated 420 kWp rides on top, averaging about 1,470 kWh a day.</p></div>
+ </div>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.figs div{padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs b{display:block;font:800 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:36px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px 12px;align-items:center;font-size:15px}
+.bar{height:22px;background:var(--steel)}
+.bar.hi{background:var(--red)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+</style>
+<style>
+.ann{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:36px}
+.ann.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.ann.flip .shot{order:2}
+.shot{position:relative;border:1.5px solid var(--ink);line-height:0}
+.shot img{width:100%;height:auto;display:block}
+.dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 13px Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 5px #0007;line-height:1}
+.dot[aria-pressed=true]{background:#12161c;transform:translate(-50%,-50%) scale(1.2)}
+.keys{list-style:none;margin:0;padding:0}
+.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.keys li.on{background:var(--panel)}
+.keys .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.keys span{font-size:15px;color:var(--mute)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:0 0 clamp(220px,28vw,300px);margin:0;scroll-snap-align:start}
+.strip button{display:block;padding:0;border:1.5px solid var(--ink);background:none;cursor:zoom-in;width:100%}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.snav{display:flex;gap:8px;margin:0 0 12px}
+.snav button{min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-size:18px}
+dialog{border:0;padding:0;max-width:min(96vw,1100px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000c}
+dialog img{max-width:100%;max-height:82vh;display:block}
+dialog p{margin:0;padding:10px 14px;font-size:15px}
+dialog form{position:absolute;right:8px;top:8px}
+dialog form button{min-width:44px;min-height:44px;border:0;background:#12161c;color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:860px){.ann,.ann.flip{grid-template-columns:1fr}.ann.flip .shot{order:0}}
+</style>
+<section class="band" id="photos" style="background:var(--panel)"><div class="wrap">
+ <h2>On site: the roof stands on steel V-struts, not on the facade columns</h2>
+ <p class="lead">Photos from a site visit (December 2026). They show how the load path really works: the concrete facade stops at a ring beam about two-thirds of the way up, and from there pairs of white steel tubes splay up into a deep space-frame roof that oversails the building. Tap a number to read each part.</p>
+ <div class="ann" data-set="a">
+  <div class="shot"><img src="assets/img/p1-facade.jpg" alt="Main stadium facade from the plaza, showing roof space frame and concrete columns" loading="lazy"></div>
+  <ol class="keys"></ol>
+ </div>
+ <div class="ann flip" data-set="b">
+  <div class="shot"><img src="assets/img/p5-truss.jpg" alt="Close-up of the steel space frame under the roof edge" loading="lazy"></div>
+  <ol class="keys"></ol>
+ </div>
+ <h3>More views</h3>
+ <div class="snav"><button type="button" id="sPrev" aria-label="Previous photo">‹</button><button type="button" id="sNext" aria-label="Next photo">›</button></div>
+ <div class="strip" id="strip"></div>
+ <dialog id="lb"><form method="dialog"><button aria-label="Close">×</button></form><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+</div></section>
+
+<section class="band" id="numbers" style="background:var(--panel)"><div class="wrap">
+ <h2>Floor 1 alone is nearly half the building</h2>
+ <div class="figs" id="figs"></div>
+ <div class="charts">
+  <div><h3>Floor area by level, m²</h3><p class="lead" style="margin-bottom:12px">Floors 1–3 hold the lower stand, 4–5 the upper stand; the VIP podium is on floor 2.</p><div class="bars" id="floors"></div><p class="cap">Source: Reka Karsa (Itenas), 2018. Total building area given elsewhere as 65,888.52 m².</p></div>
+  <div><h3>Seating capacity over time</h3><p class="lead" style="margin-bottom:12px">Each renovation cut seats to add comfort, access and safety.</p><div class="bars" id="caps"></div><p class="cap">Post-2018 counts differ by source: 76,127 (Tempo), 76,152 (Jakarta Post), 77,193 (official listing).</p></div>
+ </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0 12px 18px;position:relative;border-bottom:1px solid var(--line)}
+.tl li::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;background:var(--bg);border:2px solid var(--red);border-radius:50%}
+.tl time{font:700 17px Archivo,sans-serif;white-space:nowrap}
+.tl p{margin:0}
+@media(max-width:560px){.tl li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="history"><div class="wrap">
+ <h2>Two and a half years from first pile to Asian Games</h2>
+ <p class="lead">At peak, more than 40 Indonesian engineering graduates led about 12,000 civil and military workers on three shifts, alongside Soviet specialists.</p>
+ <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.ren{width:100%;border-collapse:collapse;font-size:15px}
+.ren th,.ren td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ren th{border-bottom:2px solid var(--ink);font-family:Archivo,system-ui,sans-serif}
+.ren td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.ren thead{display:none}.ren tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.ren td{border:0;padding:2px 0}}
+</style>
+<section class="band" id="renovation" style="background:var(--panel)"><div class="wrap">
+ <h2>The 2016–2018 renovation kept the shell and replaced the systems</h2>
+ <p class="lead">As a protected heritage building (cagar budaya), the facade and roof form could not change. Work by the PT Adhi Karya – PT Penta Rekayasa joint operation (Rp769.7 billion, a 420-day contract) upgraded everything inside and on top of it.</p>
+ <div class="scroll"><table class="ren"><thead><tr><th>Element</th><th>Before</th><th>After 2018</th></tr></thead><tbody id="ren"></tbody></table></div>
+</div></section>
+
+<style>
+.sitewrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.map{position:relative;border:1.5px solid var(--ink);aspect-ratio:1}
+.map img{width:100%;height:100%;display:block;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font:700 13px Archivo;cursor:pointer;box-shadow:0 1px 4px #0006}
+.pin[aria-pressed=true]{background:#12161c;transform:translate(-50%,-50%) scale(1.15)}
+.gate{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--red);color:#c8102e;font:700 11px Archivo,system-ui,sans-serif;display:grid;place-items:center;pointer-events:none}
+.plist{list-style:none;margin:0;padding:0;max-height:620px;overflow:auto}
+.plist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.plist li.on{border-left:3px solid var(--red);padding-left:10px}
+.plist b{display:block}
+@media(max-width:760px){.sitewrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="site"><div class="wrap">
+ <h2>The stadium is the hub of an axial sports complex</h2>
+ <p class="lead">Silaban's plan radiates plazas from the main stadium to the other venues. A ring road with eight gates (A–H) circles the stadium, and twelve entrances lead into the complex. Labels follow the official on-site map. Tap a marker.</p>
+ <div class="sitewrap">
+  <div class="map"><img src="assets/img/site.jpg" alt="Illustrated map of the Gelora Bung Karno complex"><div id="pins"></div></div>
+  <ul class="plist" id="plist"></ul>
+ </div>
+</div></section>
+
+<style>
+.src{columns:2 320px;column-gap:32px;font-size:15px;padding-left:18px}
+.src li{break-inside:avoid;margin-bottom:8px}
+footer{border-top:2px solid var(--ink)}
+</style>
+<section class="band" id="sources"><div class="wrap">
+ <h2>Sources</h2>
+ <p class="lead">Figures disagree between sources in places (lux levels, seat counts, opening date). Where they do, both are given above.</p>
+ <ol class="src">
+  <li><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Gelora_Bung_Karno_Stadium">Gelora Bung Karno Stadium</a>, Wikipedia</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://stadiumdb.com/stadiums/idn/gelora_bung_karno">Stadion Utama GBK</a>, StadiumDB</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://stadiumdb.com/news/2018/06/jakarta_grand_upgrade_of_gelora_bung_karno_nearing_finish_line">Grand upgrade nearing finish line</a>, StadiumDB, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://ejurnal.itenas.ac.id/index.php/rekakarsa/article/download/3637/2925">Aspek pelestarian cagar budaya pada proyek renovasi SUGBK</a>, Jurnal Reka Karsa, Itenas, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://ejournal.upi.edu/index.php/jaz/article/download/24471/12353">Kajian konsep ikonik pada bangunan fasilitas olahraga bentang lebar</a>, Rizqi &amp; Ashadi, Jurnal Arsitektur Zonasi (UPI)</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://journal.unj.ac.id/unj/index.php/periode/article/view/18715">Sukarno dan Pembangunan Stadion GBK di Senayan, 1959–1962</a>, Rizaldy, Syukur &amp; Humaidi, PERIODE (UNJ), 2020</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.az.itu.edu.tr/jfa/article/download/117/118/164">The extended role of BIM: the monument of Gelora Bung Karno</a>, Y. Ardhiati, ITU A|Z, 2020</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://tirto.id/cS7v">Dari Uni Soviet untuk Asian Games</a>, Tirto</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.goodnewsfromindonesia.id/2025/11/11/bung-karno-paksa-teknisi-soviet-ciptakan-atap-temu-gelang-kisah-pembangunan-gbk-ikon-asian-games-1962-yang-pukau-dunia">Bung Karno paksa teknisi Soviet ciptakan atap temu gelang</a>, GNFI, 2025</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.esdm.go.id/en/media-center/news-archives/wajah-baru-gbk-stadion-hemat-energi-dan-ramah-lingkungan-berikan-pencahayaan-terbaik-pada-laga-perdana">Wajah baru GBK: stadion hemat energi</a>, Kementerian ESDM, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://setkab.go.id/renovasi-selesai-stadion-gelora-bung-karno-akan-diresmikan-presiden-jokowi-lusa/">Renovasi selesai, Stadion GBK akan diresmikan</a>, Setkab, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://katadata.co.id/infografik/5e9a560b1a92f/wajah-baru-gelora-bung-karno">Wajah baru Gelora Bung Karno</a>, Katadata, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.thejakartapost.com/news/2018/01/15/rejuvenated-gelora-bung-karno-stadium-ready-asian-games">Rejuvenated GBK ready for Asian Games</a>, The Jakarta Post, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://en.tempo.co/read/news/2018/01/11/068914753/Welcoming">GBK renovation completed</a>, Tempo, 2018</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.medcom.id/foto/olahraga/xkEGJxeN-apa-yang-baru-di-stadion-utama-gbk">Apa yang baru di Stadion Utama GBK</a>, Medcom</li>
+  <li>Official GBK complex map sign and site photos, December 2026</li>
+  <li><a target="_blank" rel="noopener noreferrer" href="https://www.scribd.com/document/420358102/Isi">Geometry of Gelora Bung Karno Stadium</a>, student paper (Scribd)</li>
+ </ol>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap" style="font-size:14px;color:var(--mute)">Study sheet for Stadion Utama Gelora Bung Karno. 3D model and cross-section are schematic reconstructions for learning, not survey drawings.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* key figures */
+const figs=[["110,000","seats at opening, 1962"],["77,193","single flip-up seats after 2018"],["150,000","record crowd, 1985"],["105 × 68 m","pitch, Zoysia matrella grass"],["≈ 320 × 270 m","overall roof footprint"],["65 m","roof panel width"],["5","floors; 24 sectors, 12 gates"],["420 kWp","rooftop solar since 2018"]];
+$("#figs").innerHTML=figs.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+
+const floors=[["Floor 1",31548],["Floor 2",19498],["Floor 3",14362],["Floor 4",11353],["Floor 5",4691.2],["Pitch",7350],["Garden",7376]];
+const fmax=31548;
+$("#floors").innerHTML=floors.map((f,i)=>`<span>${f[0]}</span><div class="bar ${i==0?'hi':''}" style="width:${f[1]/fmax*100}%"></div><span class="num">${Math.round(f[1]).toLocaleString('en')}</span>`).join("");
+const caps=[["1962",110000],["2007",88306],["2018",77193]];
+$("#caps").innerHTML=caps.map((c,i)=>`<span>${c[0]}</span><div class="bar ${i==2?'hi':''}" style="width:${c[1]/110000*100}%"></div><span class="num">${c[1].toLocaleString('en')}</span>`).join("");
+
+const tl=[["Late 1958","Soviet Union agrees a US$12.5 million loan that finances the sports complex."],["1959","Kampung Senayan residents are relocated to Tebet, Slipi and Ciledug to clear the site."],["8 Feb 1960","Sukarno drives the first pile; Soviet Premier Nikita Khrushchev later drives the 100th."],["1960–1962","Up to 12,000 workers on three shifts build the concrete bowl and steel roof ring."],["21 Jul 1962","Construction complete, ahead of schedule."],["24 Aug 1962","Opens the IV Asian Games as Senayan Main Stadium, 110,000 seats."],["24 Sep 1962","Renamed Gelora Bung Karno by presidential decree."],["1963","Hosts GANEFO, the Games of the New Emerging Forces."],["2006–2007","Renovated for the AFC Asian Cup; capacity falls to 88,306 and the pitch is enlarged."],["Aug 2016","Major renovation for the 2018 Asian Games begins under PUPR."],["14 Jan 2018","President Joko Widodo reopens the stadium with Indonesia vs Iceland."],["Aug 2018","Ceremonies and athletics of the XVIII Asian Games and the Asian Para Games."],["Mar 2021","Pertamina signs an MoU for a 1.2 MW solar plant across the GBK complex."]];
+$("#tl").innerHTML=tl.map(t=>`<li><time>${t[0]}</time><p>${t[1]}</p></li>`).join("");
+
+const ren=[["Seating","Long concrete benches, about 88,000 places","Individual flip-up seats meeting evacuation and accessibility rules; concrete cracks repaired, levels evened and waterproofed"],["Floodlights","About 1,500 lux, conventional lamps","LED, 610 fixtures in the roof's inner edge; reported 3,000–3,500 lux at about half the energy"],["Power","Grid only","420 kWp photovoltaic ring on the roof, about 1,470 kWh a day"],["Sound","Older PA","Reported 80,000 W PMPO system linked to the lighting control"],["Pitch","Earlier grass, manual watering","Zoysia matrella with automatic sprinklers and zero run-off drainage"],["Scoreboard","Original scoreboard","LED screen; the room was widened, removing some seats nearby"],["Rainwater downpipes","Original steel talang, many corroded","About 60% replaced with steel pipe of the same shape and colour, 40% re-welded and repainted"],["Heritage interiors","80 listed items","20 kept unchanged; others adapted with approval, e.g. corporate box turned royal lounge, original doors moved to a museum"]];
+$("#ren").innerHTML=ren.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+/* site pins (positions as % of the map image) */
+const pins=[[39.3,38.9,"Stadion Utama (SUGBK)","The oval at the centre of the radiating plazas; 77,193 seats."],[24,31.5,"Stadion Madya","Athletics track and warm-up venue west of the main stadium."],[55,31,"Akuatik (Aquatic Stadium)","Swimming and diving, reroofed for 2018."],[55,47,"Istora","Indoor hall from 1961, home of badminton."],[28.8,19.5,"Indonesia Arena","Round indoor arena opened in 2023 in the north-west of the complex."],[19.4,21,"Basket Hall","Basketball hall beside Indonesia Arena."],[51,14,"Lapangan ABC","Rugby, hockey, climbing and outdoor basketball fields."],[63.4,17.5,"Jakarta International Convention Center","JICC, at the north-east corner on Jl. Gatot Subroto."],[26.5,42,"Tennis Center Court and Tennis Indoor","Outdoor centre court and the indoor tennis stadium, south-west of the main stadium."],[24.3,48.6,"Stadion Baseball","Baseball ground in the south-west sector."],[36.3,52.8,"Masjid Al-Bina","Mosque south of the main stadium, between gates 3 and 4."],[50.7,62.6,"Stadion Softball","Softball ground near Jl. Jend. Sudirman."],[64.7,53.4,"Hutan Kota GBK","Urban forest park on the south-east edge."],[88.5,42.5,"Semanggi interchange","Cloverleaf junction of Jl. Sudirman and Jl. Gatot Subroto."]];
+const gates=[["A",32.1,38.9,"Plaza Barat"],["B",34.2,44.6,""],["C",39.3,46.9,""],["D",44.4,44.6,"Plaza Tenggara"],["E",46.5,38.9,"Plaza Timur"],["F",44.4,33.3,""],["G",39.3,30.9,"Plaza Utara"],["H",34.2,33.3,""]];
+const pinBox=$("#pins"),plist=$("#plist");
+pinBox.innerHTML=gates.map(g=>`<span class="gate" style="left:${g[1]}%;top:${g[2]}%" title="Ringroad gate ${g[0]} ${g[3]}">${g[0]}</span>`).join("")+pins.map((p,i)=>`<button class="pin" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}" aria-pressed="false" aria-label="${esc(p[2])}">${i+1}</button>`).join("");
+plist.innerHTML=pins.map((p,i)=>`<li data-i="${i}"><b>${i+1}. ${p[2]}</b>${p[3]}</li>`).join("");
+const selPin=i=>{pinBox.querySelectorAll(".pin").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));plist.querySelectorAll("li").forEach(l=>l.classList.toggle("on",l.dataset.i==i))};
+pinBox.addEventListener("click",e=>{const b=e.target.closest(".pin");if(b)selPin(b.dataset.i)});
+selPin(0);
+
+
+/* annotated photos */
+const ANN={a:[[78.5,14,"Lightning mast","Spires on the roof edge above strut nodes."],[50,13.3,"Roof edge","The outer fascia of the ring, its highest line, well outside the facade."],[66.4,22,"Space-frame underside","Pyramid modules of steel tubes under dark metal decking."],[46,27,"Steel V-strut pairs","Inclined tubes splaying from the ring beam up into the frame."],[54.7,32,"Ring beam","The concrete crown of the facade where the struts land."],[62.7,46,"Concrete column","Single columns run the full facade height."],[54,49,"Open gallery","Cantilevered slabs with railings on every level."],[38.3,5.6,"High-mast light","Plaza lighting pole with a circular head."]],
+b:[[20,13,"Lightning mast","Rises from a strut node on the roof edge."],[72,26,"Roof fascia","White edge member closing the outer rim."],[41.7,37.5,"Pyramid module","Bottom-chord node joined to four top-chord nodes: the space-frame unit."],[65,46,"Main strut","Heavy inclined tube carrying roof load to the ring beam."],[8,31,"Metal decking","Dark ribbed sheeting forms the roof covering."],[28,65.6,"Ring beam and railing","Top of the concrete structure; strut bases sit here."],[50.7,82,"Concrete column","Facade column below the ring beam."]]};
+document.querySelectorAll(".ann").forEach(box=>{const set=ANN[box.dataset.set],shot=box.querySelector(".shot"),keys=box.querySelector(".keys");
+ shot.insertAdjacentHTML("beforeend",set.map((a,i)=>`<button class="dot" style="left:${a[0]}%;top:${a[1]}%" data-i="${i}" aria-pressed="false" aria-label="${esc(a[2])}">${i+1}</button>`).join(""));
+ keys.innerHTML=set.map((a,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${a[2]}</b><br><span>${a[3]}</span></div></li>`).join("");
+ const pick=i=>{shot.querySelectorAll(".dot").forEach(d=>d.setAttribute("aria-pressed",d.dataset.i==i));keys.querySelectorAll("li").forEach(l=>l.classList.toggle("on",l.dataset.i==i))};
+ shot.addEventListener("click",e=>{const d=e.target.closest(".dot");if(d)pick(d.dataset.i)});
+ keys.addEventListener("click",e=>{const l=e.target.closest("li");if(l)pick(l.dataset.i)});pick(0)});
+const shots=[["assets/img/p3-front.jpg","Long-side elevation: regular bays of concrete columns, open galleries and the Garuda emblem over the entrance."],["assets/img/p6-bay.jpg","One bay up close: column, V-shaped rakers of the upper stand, ring beam, then the steel struts above."],["assets/img/p4-curve.jpg","The facade curving around the oval; the roof's outer edge oversails the building all the way round."],["assets/img/p2-mast.jpg","A plaza high-mast light in front of the inclined steel struts and space-frame underside."],["assets/img/p7-sign.jpg","Official complex map: venues, ringroad gates A–H and entrances 1–12."]];
+const strip=$("#strip");
+strip.innerHTML=shots.map((p,i)=>`<figure><button type="button" data-i="${i}"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"></button><figcaption>${p[1]}</figcaption></figure>`).join("");
+const lb=$("#lb");
+strip.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=shots[b.dataset.i];$("#lbImg").src=p[0];$("#lbImg").alt=p[1];$("#lbCap").textContent=p[1];try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+const step=d=>strip.scrollBy({left:d*(strip.firstElementChild.offsetWidth+14),behavior:"smooth"});
+$("#sPrev").addEventListener("click",()=>step(-1));$("#sNext").addEventListener("click",()=>step(1));
+strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+/* cross-section */
+const parts=[["Driven piles","Reinforced-concrete piles carry the frame through Jakarta's soft alluvial soil. Sukarno drove the first on 8 Feb 1960."],["Pile caps and ground beams","Tie each pile group together under every radial frame line."],["Lower stand (floors 1–3)","Concrete raker beams step the terraces up from the track; the VIP podium sits on floor 2."],["Open galleries","Cantilevered slabs with white railings wrap the facade on each level: the circulation you see in the photos."],["Upper stand (floors 4–5)","A second set of rakers, visible as V-braces between the facade columns, lifts the upper terraces."],["Concrete columns and ring beam","Tall single columns of reinforced concrete rise the full facade and are tied at the top by a continuous ring beam."],["Steel V-strut pairs","From each node on the ring beam, two inclined steel tubes splay upward to the roof. Neighbouring pairs meet, forming the A-and-V zigzag seen from outside."],["Space-frame roof (temu gelang)","A double-layer steel space frame of pyramid modules, covered with dark metal decking. It oversails the facade outward and shades the stands inward."],["Solar ring and LED lights","420 kWp of PV on the deck since 2018; LED floodlights tucked into the inner lip."],["Pitch and track","105 × 68 m Zoysia pitch inside an athletics track."]];
+$("#parts").innerHTML=parts.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></li>`).join("");
+const sec=$("#sec");let lpOn=false,hi=-1;
+const RT=d=>40+5*(d-4)/76,RB=d=>RT(d)-(1.5+2.8*Math.sin(Math.PI*Math.min(1,Math.max(0,(d-4)/76))));
+const drawSec=()=>{
+ const W=sec.clientWidth,H=sec.clientHeight;if(!W)return;
+ const m=16,d0=-18,d1=84,h0=-16,h1=50;
+ const X=d=>m+(d-d0)/(d1-d0)*(W-2*m),Y=h=>m+(h1-h)/(h1-h0)*(H-2*m);
+ const P=a=>a.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+ const red="var(--red)",ink="var(--ink)",st="var(--steel)",pink="color-mix(in srgb,var(--red) 22%,var(--panel))";
+ let s=`<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="color-mix(in srgb,var(--steel) 18%,transparent)"/><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="${ink}" stroke-width="1.5"/>`;
+ [8,20,33,46,62].forEach(d=>{s+=`<rect x="${X(d)-3}" y="${Y(0)}" width="6" height="${Y(-14)-Y(0)}" fill="${st}"/><rect x="${X(d-2.5)}" y="${Y(0)}" width="${X(2.5)-X(-2.5)}" height="${Y(-2)-Y(0)}" fill="${ink}"/>`});
+ s+=`<rect x="${X(d0)}" y="${Y(0.3)}" width="${X(-1)-X(d0)}" height="5" fill="var(--green)"/>`;
+ let lo=[[2,0.5]];for(let i=0;i<14;i++){const d=2+i*2.2,h=.8+i*.9;lo.push([d,h],[d+2.2,h])}lo.push([33,13],[33,0]);
+ s+=`<polygon points="${P(lo)}" fill="${pink}" stroke="${ink}"/>`;
+ [6.5,13,19.5].forEach(h=>{s+=`<rect x="${X(33)}" y="${Y(h)}" width="${X(64)-X(33)}" height="4" fill="${ink}"/><line x1="${X(64)}" x2="${X(64)}" y1="${Y(h)}" y2="${Y(h+1.1)}" stroke="${ink}"/>`});
+ [36,48].forEach(d=>{s+=`<rect x="${X(d)-2.5}" y="${Y(19.5)}" width="5" height="${Y(0)-Y(19.5)}" fill="${ink}"/>`});
+ let up=[[33,13],[34,15.5]];for(let i=0;i<11;i++){const d=34+i*2.2,h=16+i*.95;up.push([d,h],[d+2.2,h])}up.push([58.2,26],[58.2,19.5],[34,19.5]);
+ s+=`<polygon points="${P(up)}" fill="${pink}" stroke="${ink}"/>`;
+ s+=`<rect x="${X(61.4)}" y="${Y(26)}" width="${X(63)-X(61.4)}" height="${Y(0)-Y(26)}" fill="${ink}"/><rect x="${X(56)}" y="${Y(27.5)}" width="${X(64)-X(56)}" height="${Y(26)-Y(27.5)}" fill="${ink}"/>`;
+ s+=`<polyline points="${P([[50,RB(50)],[60,27.5],[72,RB(72)]])}" fill="none" stroke="${st}" stroke-width="4"/>`;
+ const top=[],bot=[];for(let d=4;d<=80;d+=2){top.push([d,RT(d)]);bot.push([d,RB(d)])}
+ s+=`<polyline points="${P(top)}" fill="none" stroke="${ink}" stroke-width="2.5"/><polyline points="${P(bot)}" fill="none" stroke="${ink}" stroke-width="1.2"/>`;
+ for(let d=4;d<78;d+=4){s+=`<polyline points="${P([[d,RT(d)],[d+2,RB(d+2)],[d+4,RT(d+4)]])}" fill="none" stroke="${ink}" stroke-width=".7"/>`}
+ s+=`<line x1="${X(80)}" x2="${X(80)}" y1="${Y(RT(80))}" y2="${Y(RT(80)+4.5)}" stroke="${ink}" stroke-width="1.5"/>`;
+ s+=`<polyline points="${P([[34,RT(34)+.5],[46,RT(46)+.5]])}" stroke="#1f3b73" stroke-width="5" fill="none"/><rect x="${X(4)}" y="${Y(RB(5))}" width="${X(8)-X(4)}" height="5" fill="#ffd34d"/>`;
+ if(lpOn){const lp=(a,w)=>`<polyline points="${P(a)}" fill="none" stroke="${red}" stroke-width="${w}" stroke-dasharray="10 10" class="lp"/>`;
+  s+=lp([[30,RT(30)],[50,RB(50)],[60,27.5],[62.2,26],[62.2,1],[62,-14]],4)+lp([[72,RB(72)],[60,27.5]],4)+lp([[20,8],[20,-14]],3)+lp([[46,22],[46,-14]],3)}
+ const mk=[[62,-9],[27,-1.2],[16,6],[40,9.5],[47,24.5],[66,12],[56,36],[22,46],[40,46.5],[-10,3]];
+ mk.forEach((p,i)=>{const on=i==hi;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${on?15:12}" fill="${on?ink:red}" stroke="var(--panel)" stroke-width="2"/><text x="${X(p[0])}" y="${Y(p[1])+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="stroke:none">${i+1}</text>`});
+ s+=`<text x="${X(d0)+4}" y="${Y(-15)}" font-size="13" fill="${ink}">Schematic, not to exact scale</text>`;
+ sec.innerHTML=s;
+};
+const roSec=new ResizeObserver(drawSec);roSec.observe(sec);
+$("#parts").addEventListener("mouseover",e=>{const li=e.target.closest("li");if(li&&+li.dataset.i!==hi){hi=+li.dataset.i;drawSec()}});
+$("#parts").addEventListener("mouseleave",()=>{hi=-1;drawSec()});
+$("#lpBtn").addEventListener("click",e=>{lpOn=!lpOn;e.currentTarget.setAttribute("aria-pressed",lpOn);e.currentTarget.textContent=lpOn?"Hide load path":"Show load path";drawSec()});
+
+/* roof ring plan */
+const ring=$("#ring");
+const drawRing=()=>{
+ const W=ring.clientWidth,H=ring.clientHeight;if(!W)return;
+ const cx=W/2,cy=H/2,k=Math.min((W-40)/330,(H-40)/276);
+ const A=90,B=62;let s="";
+ const pt=(t,d)=>[cx+(A+d)*Math.cos(t)*k,cy+(B+d)*Math.sin(t)*k];
+ const path=d=>{let a=[];for(let i=0;i<=120;i++){const p=pt(i/120*2*Math.PI,d);a.push(p.map(v=>v.toFixed(1)).join(","))}return a.join(" ")};
+ s+=`<polygon points="${path(72)}" fill="color-mix(in srgb,var(--steel) 30%,var(--panel))" stroke="var(--ink)" stroke-width="1.5"/>`;
+ s+=`<polygon points="${path(40)}" fill="none" stroke="#1f3b73" stroke-width="${Math.max(2,12*k)}" opacity=".75"/>`;
+ s+=`<polygon points="${path(6)}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ s+=`<polygon points="${path(-12)}" fill="color-mix(in srgb,#b5523b 55%,var(--panel))"/><polygon points="${path(-14.5)}" fill="var(--green)"/>`;
+ const n=W<520?96:192;
+ for(let i=0;i<n;i++){const t=i/n*2*Math.PI,a=pt(t,6),b=pt(t,72);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width=".5" opacity=".45"/>`}
+ for(let i=0;i<48;i++){const t=i/48*2*Math.PI,c=pt(t,64);s+=`<circle cx="${c[0]}" cy="${c[1]}" r="2.6" fill="var(--red)"/>`}
+ const lab=(x,y,txt,anc)=>`<text x="${x}" y="${y}" font-size="14" fill="var(--ink)" text-anchor="${anc}">${txt}</text>`;
+ const o=pt(-Math.PI/2,72),s1=pt(-Math.PI/2,40),c1=pt(0,64);
+ s+=lab(o[0],o[1]-8,"Outer edge ≈ 320 × 270 m","middle");
+ if(W>=520){s+=lab(c1[0]-14,c1[1]-12,"Strut pairs","end");s+=lab(s1[0],s1[1]+28,"Solar PV ring","middle")}
+ s+=lab(cx,cy+5,"Pitch 105 × 68 m","middle");
+ ring.innerHTML=s;
+};
+const roRing=new ResizeObserver(drawRing);roRing.observe(ring);
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+{
+const stage=document.getElementById("stage"),info=document.getElementById("info");
+const A=90,B=62,TAU=Math.PI*2;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,1,4000);cam.position.set(250,150,290);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,16,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=30;ctl.maxDistance=900;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(180,300,120);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-230,right:230,top:230,bottom:-230,far:900});sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const clip=new THREE.Plane(new THREE.Vector3(-1,0,0),170);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:.05,side:THREE.DoubleSide,clippingPlanes:[clip]},o));
+const lmat=(c,o=1)=>new THREE.LineBasicMaterial({color:c,transparent:o<1,opacity:o,clippingPlanes:[clip]});
+const groups={};
+const G=k=>{const g=new THREE.Group();groups[k]=g;scene.add(g);return g};
+const E=(t,d)=>[(A+d)*Math.cos(t),(B+d)*Math.sin(t)];
+const sweep=(prof,segs,m,part)=>{
+ const n=prof(0).length,pos=[],idx=[];
+ for(let i=0;i<=segs;i++){const t=i/segs*TAU;for(const [d,h] of prof(t)){const [x,z]=E(t,d);pos.push(x,h,z)}}
+ for(let i=0;i<segs;i++)for(let j=0;j<n-1;j++){const a=i*n+j,b=(i+1)*n+j;idx.push(a,b,a+1,b,b+1,a+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ const mesh=new THREE.Mesh(g,m);mesh.userData.part=part;mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
+};
+const lines=(arr,m,part)=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,m);l.userData.part=part;return l};
+const inst=(geo,m,mats,part)=>{const im=new THREE.InstancedMesh(geo,m,mats.length);mats.forEach((M,i)=>im.setMatrixAt(i,M));im.userData.part=part;im.castShadow=true;return im};
+const up=new THREE.Vector3(0,1,0);
+const beam=(p0,p1)=>{const dir=p1.clone().sub(p0),len=dir.length();return new THREE.Matrix4().compose(p0,new THREE.Quaternion().setFromUnitVectors(up,dir.normalize()),new THREE.Vector3(1,len,1))};
+/* roof surfaces: top deck rises outward; underside is a double-layer space frame */
+const RT=(t,d)=>40+1.2*Math.cos(2*t)+5*(d-4)/76;
+const RB=(t,d)=>RT(t,d)-(1.5+2.8*Math.sin(Math.PI*Math.min(1,Math.max(0,(d-4)/76))));
+const V=(t,d,h)=>{const [x,z]=E(t,d);return new THREE.Vector3(x,h,z)};
+
+/* ground + plaza */
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1400,64),mat(0xd8dcd6,{side:THREE.FrontSide}));ground.rotation.x=-Math.PI/2;ground.position.y=-.25;ground.receiveShadow=true;scene.add(ground);
+const gPl=G("site");gPl.add(sweep(()=>[[64,0.02],[100,0.02]],128,mat(0xcfc9bf),"site"));
+
+/* pitch + track */
+const gP=G("pitch");
+const tex=(()=>{const c=document.createElement("canvas");c.width=1050;c.height=680;const x=c.getContext("2d");
+ for(let i=0;i<14;i++){x.fillStyle=i%2?"#3f8f3a":"#4a9c42";x.fillRect(i*75,0,75,680)}
+ x.strokeStyle="#fff";x.lineWidth=6;x.strokeRect(3,3,1044,674);x.beginPath();x.moveTo(525,0);x.lineTo(525,680);x.stroke();
+ x.beginPath();x.arc(525,340,91.5,0,TAU);x.stroke();x.strokeRect(3,138,165,404);x.strokeRect(882,138,165,404);x.strokeRect(3,248,55,184);x.strokeRect(992,248,55,184);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const field=new THREE.Mesh(new THREE.PlaneGeometry(105,68),mat(0xffffff,{map:tex}));field.rotation.x=-Math.PI/2;field.position.y=.12;field.userData.part="pitch";field.receiveShadow=true;gP.add(field);
+gP.add(sweep(()=>[[-24,0.06],[-14,0.06]],128,mat(0x3d7f37),"pitch"));
+const inf=new THREE.Mesh(new THREE.CircleGeometry(1,96),mat(0x3d7f37));inf.scale.set(A-24,B-24,1);inf.rotation.x=-Math.PI/2;inf.position.y=.05;inf.userData.part="pitch";gP.add(inf);
+gP.add(sweep(()=>[[-14,0.08],[0,0.08]],160,mat(0xb5523b),"track"));
+
+/* lower stand */
+const gL=G("lower");
+gL.add(sweep(()=>{const a=[[1,0],[2,.8]];for(let i=0;i<14;i++){const d=2+i*2.2,h=.8+i*.9;a.push([d,h],[d+2.2,h])}a.push([33,13]);return a},192,mat(0xc8102e),"lower"));
+/* galleries */
+const gF=G("floors");
+[6.5,13,19.5].forEach(h=>{gF.add(sweep(()=>[[33,h],[64,h],[64,h-.9]],160,mat(0xeceeee),"floors"));gF.add(sweep(()=>[[64,h],[64,h+1.1]],160,mat(0xb9c0c7,{transparent:true,opacity:.5}),"floors"))});
+gF.add(sweep(()=>[[58.5,0],[58.5,19.5]],160,mat(0xdfe2e4),"floors"));
+/* upper stand */
+const gU=G("upper");
+gU.add(sweep(()=>{const a=[[33,13],[34,15.5]];for(let i=0;i<11;i++){const d=34+i*2.2,h=16+i*.95;a.push([d,h],[d+2.2,h])}a.push([58.2,26]);return a},192,mat(0xe4e4e6),"upper"));
+/* concrete columns + ring beam + V-braces of the upper rakers */
+const gC=G("columns");
+const colM=[],brM=[];
+for(let i=0;i<96;i++){const t=i/96*TAU;colM.push(beam(V(t,62.2,0),V(t,62.2,26)));
+ const tn=(i+1)/96*TAU,tm=(t+tn)/2;brM.push(beam(V(tm,61.8,19.6),V(t,61.8,25.4)),beam(V(tm,61.8,19.6),V(tn,61.8,25.4)))}
+const colGeo=new THREE.BoxGeometry(1.3,1,1.8);colGeo.translate(0,.5,0);
+gC.add(inst(colGeo,mat(0xf3f3f1,{side:THREE.FrontSide}),colM,"columns"));
+const brGeo=new THREE.BoxGeometry(.6,1,.8);brGeo.translate(0,.5,0);
+gC.add(inst(brGeo,mat(0xe6e7e8,{side:THREE.FrontSide}),brM,"columns"));
+gC.add(sweep(()=>[[56,26],[63.6,26],[63.6,27.6],[56,27.6]],192,mat(0xf6f6f4),"columns"));
+/* steel V-strut pairs */
+const gS=G("struts");
+const sM=[],sGeo=new THREE.CylinderGeometry(.35,.45,1,8);sGeo.translate(0,.5,0);
+for(let i=0;i<96;i++){const t=i/96*TAU,h=TAU/192,b=V(t,60,27.6);
+ sM.push(beam(b,V(t-h,72,RB(t-h,72))),beam(b,V(t+h,72,RB(t+h,72))),beam(b,V(t,48,RB(t,48))))}
+gS.add(inst(sGeo,mat(0xf0f2f4,{metalness:.4,roughness:.4,side:THREE.FrontSide}),sM,"struts"));
+/* roof deck */
+const gR=G("roof");
+const prof=f=>t=>{const a=[];for(let j=0;j<=16;j++){const d=4+j*76/16;a.push([d,f(t,d)])}return a};
+gR.add(sweep(prof(RT),240,mat(0x55657a,{metalness:.35,roughness:.5}),"roof"));
+gR.add(sweep(t=>[[80,RT(t,80)],[80,RT(t,80)-1.2]],240,mat(0xe9ecef),"roof"));
+gR.add(sweep(t=>[[4,RT(t,4)],[4,RB(t,4)]],240,mat(0xe9ecef),"roof"));
+/* lightning masts */
+const mM=[];for(let i=0;i<48;i++){const t=(i+.5)/48*TAU;mM.push(beam(V(t,79.5,RT(t,79.5)),V(t,79.5,RT(t,79.5)+9)))}
+const mGeo=new THREE.CylinderGeometry(.12,.25,1,6);mGeo.translate(0,.5,0);gR.add(inst(mGeo,mat(0xdddddd),mM,"masts"));
+/* space frame (double layer, pyramid modules) */
+const gX=G("frame");
+const nT=192,nD=19,fr=[];
+const T=(i,j)=>{const t=i/nT*TAU,d=4+j*76/(nD-1);return V(t,d,RT(t,d)-.35)},Bn=(i,j)=>{const t=(i+.5)/nT*TAU,d=4+(j+.5)*76/(nD-1);return V(t,d,RB(t,d))};
+const push=(a,b)=>fr.push(a.x,a.y,a.z,b.x,b.y,b.z);
+for(let i=0;i<nT;i++)for(let j=0;j<nD;j++){
+ push(T(i,j),T(i+1,j));if(j<nD-1){push(T(i,j),T(i,j+1));const c=Bn(i,j);push(c,T(i,j));push(c,T(i+1,j));push(c,T(i,j+1));push(c,T(i+1,j+1));push(c,Bn(i+1,j));if(j<nD-2)push(c,Bn(i,j+1))}}
+gX.add(lines(fr,lmat(0xf4f6f8,.9),"frame"));
+/* solar ring + LED lip */
+const gSo=G("solar");
+gSo.add(sweep(t=>[[34,RT(t,34)+.35],[46,RT(t,46)+.35]],240,mat(0x1f3b73,{metalness:.5,roughness:.3}),"solar"));
+const gLi=G("lights");
+gLi.add(sweep(t=>[[4.3,RB(t,4.3)-.1],[7,RB(t,7)-.1]],200,mat(0xffe28a,{emissive:0xffd34d,emissiveIntensity:.9}),"lights"));
+/* high-mast lights on the plaza (ring heads, as in the photos) */
+const hM=[],tor=new THREE.TorusGeometry(3.2,.35,8,28);
+for(let i=0;i<8;i++){const t=(i+.5)/8*TAU,p=V(t,96,0);hM.push(beam(p,p.clone().setY(34)));
+ const r=new THREE.Mesh(tor,mat(0xcfd3d7,{metalness:.5}));r.position.copy(p).setY(36.5);r.lookAt(0,36.5,0);r.userData.part="site";gPl.add(r)}
+const poleGeo=new THREE.CylinderGeometry(.45,.8,1,10);poleGeo.translate(0,.5,0);gPl.add(inst(poleGeo,mat(0xcfd3d7,{metalness:.5}),hM,"site"));
+
+const INFO={
+ roof:["Temu gelang roof deck","A continuous oval ring of dark metal decking, about 65 m wide, rising gently from the inner lip toward the outer edge. Its shape is protected as heritage: the 2018 renovation could not alter it."],
+ frame:["Space frame","Under the deck is a double-layer steel space frame: top and bottom chord grids joined by diagonals into pyramid modules, the pattern you see from the plaza. Shown here at a coarser grid than the real one."],
+ struts:["Steel V-strut pairs","From each node on the concrete ring beam, inclined steel tubes splay upward and outward to the space frame; neighbouring pairs meet to make the A-and-V zigzag. A study paper counts 96 pairs; renovation reports say these supports were renewed and strengthened in 2016–18."],
+ columns:["Concrete columns and ring beam","Tall single reinforced-concrete columns run the full height of the facade, tied at the top by a continuous ring beam that carries the steel struts. The V-shaped members between columns are the upper-stand rakers."],
+ masts:["Lightning masts","Thin spires stand on the roof's outer edge above strut nodes, protecting the steel roof from lightning strikes."],
+ solar:["Solar PV ring","Added in 2016–18: 420 kWp of photovoltaic panels on the deck, averaging about 1,470 kWh per day."],
+ lights:["LED floodlights","610 LED fixtures in the inner lip of the roof, reported at 3,000–3,500 lux and roughly half the energy of the old lamps."],
+ upper:["Upper stand (floors 4–5)","Concrete terraces on raker beams above the galleries. All benches became single flip-up seats in 2016–18."],
+ lower:["Lower stand (floors 1–3)","Terraces stepping up from the track; the VIP podium is on floor 2."],
+ floors:["Open galleries","Slabs cantilever past the columns on each level with white railings, giving the open, layered facade. Twelve gates, each split in two, feed 24 seating sectors."],
+ pitch:["Pitch","105 × 68 m of Zoysia matrella with automatic sprinklers and zero run-off drainage."],
+ track:["Athletics track","Hosted athletics at the 2018 Asian Games and Asian Para Games."],
+ site:["Ring plaza and high-mast lights","The paved ring around the stadium with tall poles topped by circular light rings, as seen in the site photos. Eight ringroad gates (A–H) open onto it."]
+};
+const NAMES={roof:"Roof deck",frame:"Space frame",struts:"Steel struts",columns:"Concrete frame",solar:"Solar PV",lights:"Floodlights",upper:"Upper stand",floors:"Galleries",lower:"Lower stand",pitch:"Pitch",site:"Plaza"};
+const layerBox=document.getElementById("layers");
+layerBox.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="true">${v}</button>`).join("")+`<button class="chip" data-k="labels" aria-pressed="true">Labels</button>`;
+let showLabels=true;
+layerBox.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);
+ if(b.dataset.k==="labels"){showLabels=on;labels.forEach(l=>l.el.style.display=on?"":"none")}else groups[b.dataset.k].visible=on});
+const labels=[["Temu gelang roof",V(-Math.PI/2,30,46),"roof"],["Space frame underside",V(Math.PI*.15,76,40),"frame"],["Steel V-struts",V(Math.PI*.62,66,33),"struts"],["Concrete columns",V(Math.PI*.38,63,14),"columns"],["Solar PV ring",V(0,40,47),"solar"],["Pitch 105 × 68 m",new THREE.Vector3(0,3,0),"pitch"]].map(([t,p,k])=>{const el=document.createElement("div");el.className="lbl";el.textContent=t;stage.appendChild(el);return{el,p,k}});
+const EX={pitch:0,lower:0,site:0,floors:10,upper:22,columns:34,struts:50,frame:68,lights:68,roof:80,solar:92};
+let ex=0;
+const ev=document.getElementById("explode"),cv=document.getElementById("cut");
+ev.addEventListener("input",()=>{ex=ev.value/100;document.getElementById("exv").textContent=ev.value+"%";for(const k in groups)groups[k].position.y=(EX[k]||0)*ex});
+cv.addEventListener("input",()=>{clip.constant=+cv.value;document.getElementById("cutv").textContent=cv.value>=170?"off":`x = ${cv.value} m`});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();ray.params.Line.threshold=1.2;let sel=null,down=null;
+renderer.domElement.addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ const r=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
+ const hits=ray.intersectObjects(Object.values(groups).filter(g=>g.visible),true).filter(h=>h.object.userData.part&&h.point.x<=clip.constant);
+ if(sel){sel.forEach(m=>m.material.emissive&&m.material.emissive.setHex(m.userData.e||0));sel=null}
+ if(!hits.length)return;const p=hits[0].object.userData.part;
+ sel=[];scene.traverse(o=>{if(o.isMesh&&o.userData.part===p&&o.material.emissive){if(o.userData.e===undefined)o.userData.e=o.material.emissive.getHex();o.material.emissive.setHex(0x5a0010);sel.push(o)}});
+ const d=INFO[p];info.innerHTML="";const h=document.createElement("h3");h.textContent=d[0];const pp=document.createElement("p");pp.textContent=d[1];info.append(h,pp)});
+const VIEWS={aerial:[[250,150,290],[0,16,0]],top:[[0,540,1],[0,0,0]],pitch:[[0,4,-40],[0,16,60]],side:[[0,8,200],[0,30,0]]};
+let tw=null;
+document.querySelector(".views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=VIEWS[b.dataset.v];
+ tw={t:0,p0:cam.position.clone(),q0:ctl.target.clone(),p1:new THREE.Vector3(...v[0]),q1:new THREE.Vector3(...v[1])}});
+const spin=document.getElementById("spin");spin.addEventListener("change",()=>ctl.autoRotate=spin.checked);ctl.autoRotateSpeed=.6;
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?62:40;cam.updateProjectionMatrix()};
+const roStage=new ResizeObserver(size);roStage.observe(stage);size();
+document.getElementById("load").remove();
+const v=new THREE.Vector3();
+renderer.setAnimationLoop(()=>{
+ if(tw){tw.t=Math.min(1,tw.t+.03);const e=1-(1-tw.t)**3;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.q0,tw.q1,e);if(tw.t>=1)tw=null}
+ ctl.update();renderer.render(scene,cam);
+ if(showLabels){const w=stage.clientWidth,h=stage.clientHeight;for(const l of labels){v.copy(l.p);v.y+=(EX[l.k]||0)*ex;const vis=groups[l.k].visible&&v.x<=clip.constant;v.project(cam);
+  if(!vis||v.z>1){l.el.style.display="none";continue}l.el.style.display="";l.el.style.left=((v.x+1)/2*w)+"px";l.el.style.top=((1-v.y)/2*h-14)+"px"}}
+});
+}
+</script>
+
+</body>
+</html>
